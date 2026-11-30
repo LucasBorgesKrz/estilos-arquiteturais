@@ -95,8 +95,8 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
 - **Contexto:** loja online com muitos times e picos sazonais (Black Friday). Lentidão no pico significa vendas perdidas. Cada time precisa lançar no seu ritmo, e pagar por servidores dimensionados para o pico o ano todo é caro.
 - **Decisão:** Microsserviços, um por área de negócio, cada um com seu banco. Comunicação por **eventos** (message broker), com chamadas síncronas só onde a resposta é imediata (pagamento). **Saga** no fluxo pedido → pagamento → estoque. API Gateway com cache e CDN, e escala elástica por serviço.
 - **Consequências:**
-  - ✅ **Prós:** escalabilidade independente (só busca e carrinho crescem no pico, o que reduz custo), isolamento de falhas, deploy independente por time, filas que amortecem picos.
-  - ❌ **Contras (o que assumimos):** maior **complexidade de monitoramento e de comunicação de rede**, consistência eventual (estados intermediários), Sagas e testes de ponta a ponta mais difíceis, governança de contratos entre times, custo fixo de plataforma, e exige equipe madura.
+  - **Prós:** escalabilidade independente (só busca e carrinho crescem no pico, o que reduz custo), isolamento de falhas, deploy independente por time, filas que amortecem picos.
+  - **Contras (o que assumimos):** maior **complexidade de monitoramento e de comunicação de rede**, consistência eventual (estados intermediários), Sagas e testes de ponta a ponta mais difíceis, governança de contratos entre times, custo fixo de plataforma, e exige equipe madura.
 - **Quando reavaliar:** se a equipe não conseguir operar a plataforma, ou se o custo fixo superar o ganho. Para uma empresa pequena, **começar por um monolito modular**.
 
 ### ADR-002 — App bancário: Monolito modular
@@ -105,8 +105,8 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
 - **Contexto:** banco digital que movimenta dinheiro real, sob exigências regulatórias e de proteção de dados. Errar um saldo custa mais do que ser lento. Pix 24x7. Equipe de porte médio.
 - **Decisão:** Monolito Modular em camadas, com **um único banco relacional**. Módulos com fronteiras claras (contas, transferências/Pix, cartões, extrato, antifraude), **trilha de auditoria somente de inclusão** na mesma transação, várias instâncias atrás de balanceador, banco com failover e réplicas de leitura.
 - **Consequências:**
-  - ✅ **Prós:** transações ACID simples e confiáveis, menor superfície de ataque, auditoria na mesma transação, menor custo e risco operacional, evolução segura pelas fronteiras entre módulos.
-  - ❌ **Contras (o que assumimos):** escala principalmente **vertical** (o banco único tem teto), publicação do sistema inteiro a cada versão, efeito dominó em falhas, risco de erosão da modularidade, tecnologia única, e o banco como ponto único de falha (exige failover).
+  - **Prós:** transações ACID simples e confiáveis, menor superfície de ataque, auditoria na mesma transação, menor custo e risco operacional, evolução segura pelas fronteiras entre módulos.
+  - **Contras (o que assumimos):** escala principalmente **vertical** (o banco único tem teto), publicação do sistema inteiro a cada versão, efeito dominó em falhas, risco de erosão da modularidade, tecnologia única, e o banco como ponto único de falha (exige failover).
 - **Quando reavaliar:** se um módulo (como o Pix) precisar de escala ou ritmo próprios, ele é **extraído como serviço**.
 
 ### ADR-003 — Jogo multiplayer: Cliente-servidor autoritativo
@@ -115,8 +115,8 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
 - **Contexto:** jogo competitivo em tempo real, partidas curtas de ~10 jogadores. A experiência (fluidez e justiça) decide a retenção. Trapaça afasta jogadores honestos. A demanda varia muito, principalmente no lançamento.
 - **Decisão:** **Cliente-servidor com servidor autoritativo**: um servidor de jogo por partida, comunicação em tempo real por **WebSockets/UDP**, predição de movimento no cliente. Serviços de apoio (autenticação, matchmaking, ranking) separados e fora do tempo real, via HTTPS. Um **orquestrador** liga e desliga servidores conforme a demanda.
 - **Consequências:**
-  - ✅ **Prós:** latência mínima, anti-trapaça (só o servidor decide), sincronização consistente, escala simples por partida, custo proporcional ao uso.
-  - ❌ **Contras (o que assumimos):** custo de servidores dedicados, latência para quem está longe (exige várias regiões), a queda de um servidor derruba a partida, **netcode complexo no cliente**, orquestrador de frota a manter, e servidores como alvo de DDoS.
+  - **Prós:** latência mínima, anti-trapaça (só o servidor decide), sincronização consistente, escala simples por partida, custo proporcional ao uso.
+  - **Contras (o que assumimos):** custo de servidores dedicados, latência para quem está longe (exige várias regiões), a queda de um servidor derruba a partida, **netcode complexo no cliente**, orquestrador de frota a manter, e servidores como alvo de DDoS.
 - **Quando reavaliar:** modos cooperativos casuais (onde P2P ou híbrido reduziria custo) ou crescimento dos serviços de apoio (que podem virar microsserviços, mantendo o servidor de jogo).
 
 ---

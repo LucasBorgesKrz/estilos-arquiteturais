@@ -19,7 +19,7 @@ Para que a escolha não seja só opinião, comparamos os estilos candidatos de c
 | Simplicidade operacional | 15 | 5 | 4 | 1 | 2 |
 | Consistência forte | 10 | 5 | 5 | 2 | 3 |
 | Velocidade para lançar a primeira versão | 10 | 5 | 4 | 2 | 2 |
-| **Nota final (1 a 5)** | **100** | 2.85 | 3.25 | **3.80 ✔** | 2.75 |
+| **Nota final (1 a 5)** | **100** | 2.85 | 3.25 | **3.80 (escolhido)** | 2.75 |
 
 ## 2. App bancário
 
@@ -32,7 +32,7 @@ Para que a escolha não seja só opinião, comparamos os estilos candidatos de c
 | Simplicidade operacional | 10 | 5 | 4 | 1 | 1 |
 | Facilidade de evoluir e manter | 10 | 1 | 4 | 5 | 4 |
 | Escalabilidade horizontal extrema | 5 | 2 | 2 | 5 | 4 |
-| **Nota final (1 a 5)** | **100** | 3.90 | **4.10 ✔** | 3.00 | 3.35 |
+| **Nota final (1 a 5)** | **100** | 3.90 | **4.10 (escolhido)** | 3.00 | 3.35 |
 
 ## 3. Jogo multiplayer
 
@@ -44,7 +44,7 @@ Para que a escolha não seja só opinião, comparamos os estilos candidatos de c
 | Simplicidade | 10 | 4 | 2 | 1 | 2 |
 | Custo de infraestrutura | 10 | 3 | 5 | 2 | 3 |
 | Resiliência a falhas | 10 | 3 | 3 | 4 | 4 |
-| **Nota final (1 a 5)** | **100** | **4.35 ✔** | 3.45 | 2.10 | 2.85 |
+| **Nota final (1 a 5)** | **100** | **4.35 (escolhido)** | 3.45 | 2.10 | 2.85 |
 
 ## O que a matriz mostra
 
