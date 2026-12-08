@@ -1,4 +1,4 @@
-# Estudo de Caso — Parte 1: Escolha de Estilos Arquiteturais
+# Estudo de Caso: Parte 1: Escolha de Estilos Arquiteturais
 
 **Disciplina:** Arquitetura de Software
 
@@ -27,9 +27,9 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 
 ---
 
-## Parte 1 — Análise dos sistemas
+## Parte 1: Análise dos sistemas
 
-### 1.1 E-commerce — "MercadoGrande"
+### 1.1 E-commerce: "MercadoGrande"
 
 **Contexto (premissas do estudo):** loja online de varejo com milhões de produtos e vários times de desenvolvimento, cada um dono de uma área: catálogo, busca, carrinho, pedidos, pagamentos e logística. O tráfego normal é estável, mas em datas como a Black Friday ele multiplica várias vezes, principalmente em catálogo, busca e carrinho.
 
@@ -43,7 +43,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 | **Desempenho de leitura** | Busca e páginas de produto precisam responder rápido, ou o cliente desiste. |
 | **Evolutividade / autonomia dos times** | Times diferentes precisam publicar novas versões no seu ritmo, sem coordenar um "deploy de tudo". |
 
-### 1.2 App bancário — "BancoDigital Alfa"
+### 1.2 App bancário: "BancoDigital Alfa"
 
 **Contexto (premissas do estudo):** banco digital com conta corrente, extrato, transferências, Pix e cartões. O sistema lida com dinheiro real e com exigências regulatórias e de proteção de dados (como a LGPD). Uma equipe de porte médio, com perfil mais conservador, mantém o sistema.
 
@@ -57,7 +57,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 | **Disponibilidade 24x7** | O Pix funciona o tempo todo, então o sistema precisa se recuperar rápido de falhas. |
 | **Previsibilidade** | O comportamento deve ser correto e previsível, mais importante do que velocidade máxima. |
 
-### 1.3 Jogo multiplayer — "Arena Online"
+### 1.3 Jogo multiplayer: "Arena Online"
 
 **Contexto (premissas do estudo):** jogo competitivo em tempo real, com partidas curtas entre cerca de 10 jogadores. Cada jogador precisa ver o mesmo mundo, quase ao mesmo tempo que os outros. Trapaça arruína a experiência e o negócio do jogo.
 
@@ -73,7 +73,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 
 ---
 
-## Parte 2 — Decisão e justificativa
+## Parte 2: Decisão e justificativa
 
 > A comparação ponderada que apoia estas escolhas está em [`docs/matriz-de-decisao.md`](matriz-de-decisao.md).
 
@@ -151,7 +151,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 
 ---
 
-## Parte 3 — Apresentação e diagrama bônus
+## Parte 3: Apresentação e diagrama bônus
 
 - **Slides da apresentação oral:** [`slides/apresentacao.pdf`](../slides/apresentacao.pdf), com um [roteiro de fala](../slides/roteiro-de-fala.md) como apoio. Os slides são visuais e curtos, para defender as escolhas falando e não lendo.
 - **Bônus: diagrama C4 do jogo multiplayer (nível de contêineres):** mostra como o jogador, o cliente, o servidor de jogo e os serviços de apoio se comunicam. A seta laranja destaca o caminho de tempo real, e as demais são chamadas comuns.
@@ -160,7 +160,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 
 ---
 
-## Parte 4 — Reflexão
+## Parte 4: Reflexão
 
 **Por que não existe uma "bala de prata" (a arquitetura perfeita para tudo) na engenharia de software? Como o contexto de negócio (orçamento, equipe, tempo de mercado) influencia a escolha do estilo arquitetural?**
 

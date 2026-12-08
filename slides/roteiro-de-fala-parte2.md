@@ -1,4 +1,4 @@
-# Roteiro de fala — Parte 2: defesa para a "diretoria" (~10 minutos)
+# Roteiro de fala: Parte 2: defesa para a "diretoria" (~10 minutos)
 
 Apoio para a apresentação. Você **não está convencendo um computador, e sim pessoas**: o professor e a turma fazem o papel da diretoria, que se importa com **dinheiro, prazo e risco**. Fale nessa linguagem, use as analogias e **não leia os slides**.
 

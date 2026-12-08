@@ -1,4 +1,4 @@
-# Roteiro de fala — apresentação oral (~10 minutos)
+# Roteiro de fala: apresentação oral (~10 minutos)
 
 Apoio para a apresentação. **Não leia os slides**: eles têm pouco texto de propósito. Use o roteiro como lembrete do que falar e foque em **defender por que a escolha faz sentido para o negócio**.
 

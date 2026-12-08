@@ -1,4 +1,4 @@
-# ADR-002 — Estilo arquitetural do App Bancário (BancoDigital Alfa)
+# ADR-002: Estilo arquitetural do App Bancário (BancoDigital Alfa)
 
 | | |
 |---|---|

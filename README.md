@@ -1,4 +1,4 @@
-# Estudo de Caso — Parte 2: A Defesa Arquitetural
+# Estudo de Caso: Parte 2: A Defesa Arquitetural
 
 **Disciplina:** Arquitetura de Software
 
@@ -32,7 +32,7 @@ Na Parte 1 escolhemos o estilo arquitetural de **três sistemas fictícios**. Ag
 
 ---
 
-## Parte 1 — Refinamento dos requisitos
+## Parte 1: Refinamento dos requisitos
 
 ### Como classificamos
 
@@ -85,11 +85,11 @@ Na Parte 1 escolhemos o estilo arquitetural de **três sistemas fictícios**. Ag
 
 ---
 
-## Parte 2 — A defesa arquitetural (ADRs)
+## Parte 2: A defesa arquitetural (ADRs)
 
 Um **ADR (Architecture Decision Record)** registra uma decisão importante, o contexto em que foi tomada e suas consequências. Abaixo está a versão resumida de cada um. As versões completas, com alternativas, mitigações e gatilhos de revisão, estão na pasta [`adr/`](adr/).
 
-### ADR-001 — E-commerce: Microsserviços com eventos
+### ADR-001: E-commerce: Microsserviços com eventos
 
 - **Status:** Aceito
 - **Contexto:** loja online com muitos times e picos sazonais (Black Friday). Lentidão no pico significa vendas perdidas. Cada time precisa lançar no seu ritmo, e pagar por servidores dimensionados para o pico o ano todo é caro.
@@ -99,7 +99,7 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
   - **Contras (o que assumimos):** maior **complexidade de monitoramento e de comunicação de rede**, consistência eventual (estados intermediários), Sagas e testes de ponta a ponta mais difíceis, governança de contratos entre times, custo fixo de plataforma, e exige equipe madura.
 - **Quando reavaliar:** se a equipe não conseguir operar a plataforma, ou se o custo fixo superar o ganho. Para uma empresa pequena, **começar por um monolito modular**.
 
-### ADR-002 — App bancário: Monolito modular
+### ADR-002: App bancário: Monolito modular
 
 - **Status:** Aceito
 - **Contexto:** banco digital que movimenta dinheiro real, sob exigências regulatórias e de proteção de dados. Errar um saldo custa mais do que ser lento. Pix 24x7. Equipe de porte médio.
@@ -109,7 +109,7 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
   - **Contras (o que assumimos):** escala principalmente **vertical** (o banco único tem teto), publicação do sistema inteiro a cada versão, efeito dominó em falhas, risco de erosão da modularidade, tecnologia única, e o banco como ponto único de falha (exige failover).
 - **Quando reavaliar:** se um módulo (como o Pix) precisar de escala ou ritmo próprios, ele é **extraído como serviço**.
 
-### ADR-003 — Jogo multiplayer: Cliente-servidor autoritativo
+### ADR-003: Jogo multiplayer: Cliente-servidor autoritativo
 
 - **Status:** Aceito
 - **Contexto:** jogo competitivo em tempo real, partidas curtas de ~10 jogadores. A experiência (fluidez e justiça) decide a retenção. Trapaça afasta jogadores honestos. A demanda varia muito, principalmente no lançamento.
@@ -121,14 +121,14 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
 
 ---
 
-## Parte 3 — Apresentação para a "diretoria"
+## Parte 3: Apresentação para a "diretoria"
 
 - **Slides:** [`slides/apresentacao-parte2.pdf`](slides/apresentacao-parte2.pdf), com o [roteiro de fala](slides/roteiro-de-fala-parte2.md) como apoio. Usam **analogias visuais** (food truck × praça de alimentação, cozinha única com estações, árbitro de futebol) e traduzem cada decisão técnica em **dinheiro, prazo e risco**.
 - **Diagrama C4 (nível de contêineres) do jogo multiplayer**, presente nos slides: a seta laranja é o caminho de tempo real entre o jogador e o servidor de jogo.
 
 ![Diagrama C4 do jogo multiplayer](diagramas/jogo-multiplayer-c4.png)
 
-### Bônus — Simulação de crise: "E se este sistema crescer 10x em 1 mês?"
+### Bônus: Simulação de crise: "E se este sistema crescer 10x em 1 mês?"
 
 A análise completa está em [`docs/simulacao-de-crise.md`](docs/simulacao-de-crise.md). Resumo:
 
@@ -142,7 +142,7 @@ A lição comum: **o que não guarda estado escala em minutos, mas o que guarda 
 
 ---
 
-## Parte 4 — Reflexão
+## Parte 4: Reflexão
 
 **Por que a documentação de uma decisão arquitetural (ADR) é tão importante quanto o diagrama em si? Como defender uma escolha técnica para um stakeholder que só se importa com dinheiro e prazos?**
 

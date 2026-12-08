@@ -1,10 +1,10 @@
-# Simulação de crise — "E se este sistema crescer 10x em 1 mês?"
+# Simulação de crise: "E se este sistema crescer 10x em 1 mês?"
 
 Pensar no pior cenário mostra até onde cada arquitetura aguenta e onde ela vai doer. Para cada sistema usamos o cenário de crise mais realista para ele. Para o crescimento, a regra é a mesma: **o que não guarda estado escala em minutos, mas o que guarda dados (bancos) precisa de preparo de semanas**. Por isso o "1 mês" é curto e pede ação imediata.
 
 > As respostas descrevem a arquitetura proposta em um cenário hipotético. Os números do enunciado (10x em 1 mês) são o cenário de teste, e não medições reais.
 
-## 1. E-commerce — Black Friday permanente (10x de usuários)
+## 1. E-commerce: Black Friday permanente (10x de usuários)
 
 **Estilo:** Microsserviços com eventos ([ADR-001](../adr/adr-001-ecommerce.md))
 
@@ -16,7 +16,7 @@ Pensar no pior cenário mostra até onde cada arquitetura aguenta e onde ela vai
 
 **Veredito:** a arquitetura **foi feita para este cenário** e aguenta, **desde que** os pontos que guardam dados (banco de pedidos, parceiro de pagamento) sejam preparados com antecedência. É a hora de cobrar o preço da complexidade que aceitamos no ADR.
 
-## 2. App bancário — ataque hacker e pico de uso (10x de transações)
+## 2. App bancário: ataque hacker e pico de uso (10x de transações)
 
 **Estilo:** Monolito Modular ([ADR-002](../adr/adr-002-app-bancario.md))
 
@@ -28,7 +28,7 @@ Pensar no pior cenário mostra até onde cada arquitetura aguenta e onde ela vai
 
 **Veredito:** aguenta **até certo ponto**. 10x em 1 mês estica o monolito, e o banco único é o limite. A arquitetura foi escolhida pensando em **correção primeiro**, e o plano para este cenário é **extrair o módulo mais pressionado**, e não reescrever o sistema. É exatamente o gatilho de revisão registrado no ADR.
 
-## 3. Jogo multiplayer — lançamento com 10x de jogadores
+## 3. Jogo multiplayer: lançamento com 10x de jogadores
 
 **Estilo:** Cliente-servidor autoritativo ([ADR-003](../adr/adr-003-jogo-multiplayer.md))
 

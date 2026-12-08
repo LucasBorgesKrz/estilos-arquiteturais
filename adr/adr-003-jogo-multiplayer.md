@@ -1,4 +1,4 @@
-# ADR-003 — Estilo arquitetural do Jogo Multiplayer (Arena Online)
+# ADR-003: Estilo arquitetural do Jogo Multiplayer (Arena Online)
 
 | | |
 |---|---|

@@ -1,4 +1,4 @@
-# ADR-001 — Estilo arquitetural do E-commerce (MercadoGrande)
+# ADR-001: Estilo arquitetural do E-commerce (MercadoGrande)
 
 | | |
 |---|---|
