@@ -65,7 +65,7 @@ Adotar um **Monolito Modular**, organizado em camadas e com **um único banco de
 - **Verificações automáticas** de dependências entre módulos, para barrar atalhos proibidos.
 - **Limites de recursos por módulo**, para que um módulo com problema não consuma tudo.
 - **Banco com failover automático**, múltiplas zonas de disponibilidade e **simulações regulares de recuperação** (RTO/RPO).
-- **Plano de extração** já desenhado para os módulos mais prováveis de precisar de escala própria (Pix e notificações).
+- **Plano de extração** já desenhado para os módulos mais prováveis de precisar de escala própria (Pix e antifraude).
 
 ## Gatilhos de revisão
 

@@ -24,7 +24,7 @@ O MercadoGrande é uma loja online de varejo, com milhões de produtos e **vári
 
 Adotar **Microsserviços**, com **comunicação assíncrona orientada a eventos** (via message broker) entre os serviços. Detalhes:
 
-- **Um serviço por área de negócio:** catálogo, busca, carrinho, pedidos, pagamentos, entregas e notificações, cada um com **seu próprio banco de dados**.
+- **Um serviço por área de negócio:** catálogo, busca, carrinho, pedidos, pagamentos, estoque, entregas e notificações, cada um com **seu próprio banco de dados**.
 - **Chamadas síncronas (REST) apenas onde a resposta é imediata e indispensável**, como a autorização do pagamento. O restante usa eventos (por exemplo, "pedido confirmado").
 - **Saga** para o fluxo pedido → pagamento → estoque: uma sequência de passos em que cada passo tem uma ação de desfazer (por exemplo, estornar o pagamento se o estoque acabar).
 - **API Gateway** como porta única de entrada, com **cache e CDN** para absorver a leitura de catálogo e busca.

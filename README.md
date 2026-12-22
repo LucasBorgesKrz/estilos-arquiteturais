@@ -95,7 +95,7 @@ Um **ADR (Architecture Decision Record)** registra uma decisão importante, o co
 - **Contexto:** loja online com muitos times e picos sazonais (Black Friday). Lentidão no pico significa vendas perdidas. Cada time precisa lançar no seu ritmo, e pagar por servidores dimensionados para o pico o ano todo é caro.
 - **Decisão:** Microsserviços, um por área de negócio, cada um com seu banco. Comunicação por **eventos** (message broker), com chamadas síncronas só onde a resposta é imediata (pagamento). **Saga** no fluxo pedido → pagamento → estoque. API Gateway com cache e CDN, e escala elástica por serviço.
 - **Consequências:**
-  - **Prós:** escalabilidade independente (só busca e carrinho crescem no pico, o que reduz custo), isolamento de falhas, deploy independente por time, filas que amortecem picos.
+  - **Prós:** escalabilidade independente (só busca, catálogo e carrinho crescem no pico, o que reduz custo), isolamento de falhas, deploy independente por time, filas que amortecem picos.
   - **Contras (o que assumimos):** maior **complexidade de monitoramento e de comunicação de rede**, consistência eventual (estados intermediários), Sagas e testes de ponta a ponta mais difíceis, governança de contratos entre times, custo fixo de plataforma, e exige equipe madura.
 - **Quando reavaliar:** se a equipe não conseguir operar a plataforma, ou se o custo fixo superar o ganho. Para uma empresa pequena, **começar por um monolito modular**.
 
@@ -166,7 +166,7 @@ A regra é **traduzir o argumento técnico em impacto de negócio**. O stakehold
 |---|---|
 | E-commerce: microsserviços com escala independente | "Pagamos só pelos servidores que o pico realmente usa, em vez de manter o ano todo uma estrutura gigante ociosa. E as equipes lançam sem esperar umas pelas outras, então as novidades chegam **mais rápido** ao cliente." |
 | App bancário: monolito modular com banco único | "Reduzimos o risco de **erro de saldo, multa e fraude**, que custam muito mais do que qualquer economia. E operar uma peça só é **mais barato** para uma equipe do nosso tamanho." |
-| Jogo: servidor autoritativo | "O jogo fica fluido e justo, e jogador que se diverte **continua jogando e pagando**. Os servidores só ficam ligados quando há partidas, então o custo acompanha a receita." |
+| Jogo: servidor autoritativo | "O jogo fica fluido e justo, e jogador que se diverte **continua jogando e pagando**. Além de uma reserva mínima, os servidores sobem conforme as partidas, então o custo acompanha a receita." |
 
 Quatro práticas ajudam a defender a escolha com credibilidade:
 

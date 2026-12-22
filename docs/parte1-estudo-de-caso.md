@@ -123,7 +123,7 @@ Escolhemos o estilo arquitetural de **três sistemas fictícios** com necessidad
 - **Publicação:** uma nova versão mexe no sistema inteiro. *Mitigação:* testes automatizados fortes, implantações graduais e janelas controladas.
 - **Disponibilidade:** o monolito é um ponto único. *Mitigação:* várias instâncias atrás de um balanceador, banco com failover automático e várias zonas de disponibilidade.
 
-**Quando reavaliar:** se algum módulo passar a exigir escala própria ou ritmo de entrega diferente (por exemplo, notificações ou o gateway do Pix), ele pode ser **extraído** como serviço, sem refazer o resto.
+**Quando reavaliar:** se algum módulo passar a exigir escala própria ou ritmo de entrega diferente (por exemplo, o Pix ou o antifraude), ele pode ser **extraído** como serviço, sem refazer o resto.
 
 ### 2.3 Jogo multiplayer → Cliente-servidor com servidor autoritativo (WebSockets/UDP)
 
